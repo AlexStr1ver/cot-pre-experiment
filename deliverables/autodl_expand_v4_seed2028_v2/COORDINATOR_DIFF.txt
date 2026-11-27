@@ -1,0 +1,246 @@
+--- autodl_expand_v4_seed2028/source/expanded_experiment.py
++++ autodl_expand_v4_seed2028_v2/source/expanded_experiment.py
+@@ -44 +44,3 @@
+-              'hardware_compatibility.py','expansion_plan.json']
++              'hardware_compatibility.py','expansion_plan.json',
++              'prepare_environment.py','environment_probe.py','runtime_contract.json',
++              'run_expanded.sh','launch_expanded.sh']
+--- autodl_expand_v4_seed2028/source/prepare_environment.py
++++ autodl_expand_v4_seed2028_v2/source/prepare_environment.py
+@@ -7,0 +8 @@
++import importlib.util
+@@ -28 +29 @@
+-def run_probe(python, package, folder, previous, name, isolated):
++def run_probe(python, package, folder, previous, name, isolated, expected_config=None):
+@@ -38,2 +39,6 @@
+-    argv += ['--output', str(report), '--require-cuda', '--expected-main', str(previous)]
+-    cwd = previous / 'code'
++    argv += ['--output', str(report), '--require-cuda']
++    if expected_config is not None:
++        argv += ['--expected-config', str(expected_config)]
++    else:
++        argv += ['--expected-main', str(previous)]
++    cwd = previous / 'code' if previous is not None else package
+@@ -74,2 +79,12 @@
+-def install_new_environment(root, package, folder, previous, state):
+-    cfg = read(previous / 'results/run_config.json')
++def load_runtime_contract(path):
++    # Python -I excludes this script directory. Import this stdlib-only helper
++    # explicitly; never add package/cwd to sys.path before dependency probes.
++    spec = importlib.util.spec_from_file_location(
++        '_infty_environment_reference', Path(__file__).with_name('environment_probe.py'))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module.load_expected_config(path)[0]
++
++
++def install_new_environment(root, package, folder, previous, state, expected_config=None):
++    cfg = load_runtime_contract(expected_config) if expected_config is not None else read(previous / 'results/run_config.json')
+@@ -78 +93 @@
+-        raise RuntimeError('Need the original Python major.minor to create a compatible venv: ' + str(expected_python))
++        raise RuntimeError('Need the reference Python major.minor to create a compatible venv: ' + str(expected_python))
+@@ -113 +128 @@
+-def prepare(root, package, run_dir, previous, candidate_python=None):
++def prepare(root, package, run_dir, previous=None, candidate_python=None, expected_config=None):
+@@ -118 +133,4 @@
+-             'previous_run': str(previous), 'actual_new_model_inference': False}
++             'previous_run': str(previous) if previous is not None else None,
++             'reference_mode': 'packaged_runtime_contract' if expected_config is not None else 'legacy_run',
++             'expected_config': str(expected_config) if expected_config is not None else None,
++             'actual_new_model_inference': False}
+@@ -121,10 +139,16 @@
+-        config_path = previous / 'results/run_config.json'
+-        summary_path = previous / 'results/summary.json'
+-        if not config_path.is_file() or not summary_path.is_file():
+-            raise RuntimeError('Source must be completed main kt2eZTc2 or resumable replicate; failed preflight gddcYOhk has no model results')
+-        cfg, old_summary = read(config_path), read(summary_path)
+-        if cfg.get('mode') not in ('smoke','main','replicate') or not old_summary.get('numerical_audit_passed'):
+-            raise RuntimeError('Source lacks a passed numerical audit')
+-        if cfg['mode'] == 'main' and not old_summary.get('completed'):
+-            raise RuntimeError('Seed replication requires a completed main')
+-        # Do not adopt arbitrary expected versions from a changed prior file.
++        if (previous is None) == (expected_config is None):
++            raise ValueError('Select exactly one environment reference: previous run or packaged expected config')
++        if expected_config is not None:
++            cfg = load_runtime_contract(expected_config)
++        else:
++            config_path = previous / 'results/run_config.json'
++            summary_path = previous / 'results/summary.json'
++            missing = [str(path) for path in (config_path, summary_path) if not path.is_file()]
++            if missing:
++                raise RuntimeError('Legacy environment reference files are missing or not regular files: ' + ', '.join(missing))
++            cfg, old_summary = read(config_path), read(summary_path)
++            if cfg.get('mode') not in ('smoke','main','replicate') or not old_summary.get('numerical_audit_passed'):
++                raise RuntimeError('Source lacks a passed numerical audit')
++            if cfg['mode'] == 'main' and not old_summary.get('completed'):
++                raise RuntimeError('Seed replication requires a completed main')
++        # Do not adopt arbitrary expected versions from a changed reference.
+@@ -132 +156,2 @@
+-            raise RuntimeError('Recovery is pinned to main torch2.6.0+cu124 / Transformers4.51.3')
++            raise RuntimeError('Recovery is pinned to torch2.6.0+cu124 / Transformers4.51.3')
++        reference_kwargs = {'expected_config': expected_config} if expected_config is not None else {}
+@@ -148,2 +173,2 @@
+-            normal = run_probe(candidate, package, folder, previous, f'existing_{index}_normal', False)
+-            isolated = run_probe(candidate, package, folder, previous, f'existing_{index}_isolated', True)
++            normal = run_probe(candidate, package, folder, previous, f'existing_{index}_normal', False, **reference_kwargs)
++            isolated = run_probe(candidate, package, folder, previous, f'existing_{index}_isolated', True, **reference_kwargs)
+@@ -157,2 +182,2 @@
+-            selected = install_new_environment(root, package, folder, previous, state)
+-            fixed = run_probe(selected, package, folder, previous, 'new_environment_isolated', True)
++            selected = install_new_environment(root, package, folder, previous, state, **reference_kwargs)
++            fixed = run_probe(selected, package, folder, previous, 'new_environment_isolated', True, **reference_kwargs)
+@@ -187,0 +213,14 @@
++def main(argv=None):
++    parser = argparse.ArgumentParser()
++    for name in ['root','package','run-dir']:
++        parser.add_argument('--' + name, type=Path, required=True)
++    reference = parser.add_mutually_exclusive_group(required=True)
++    reference.add_argument('--previous', type=Path)
++    reference.add_argument('--expected-config', type=Path)
++    parser.add_argument('--candidate-python')
++    args = parser.parse_args(argv)
++    prepare(args.root.resolve(), args.package.resolve(), args.run_dir.resolve(),
++            args.previous.resolve() if args.previous else None, args.candidate_python,
++            args.expected_config.resolve() if args.expected_config else None)
++
++
+@@ -189,6 +228 @@
+-    parser = argparse.ArgumentParser()
+-    for name in ['root','package','run-dir','previous']:
+-        parser.add_argument('--' + name, type=Path, required=True)
+-    parser.add_argument('--candidate-python')
+-    args = parser.parse_args()
+-    prepare(args.root.resolve(), args.package.resolve(), args.run_dir.resolve(), args.previous.resolve(), args.candidate_python)
++    main()
+--- autodl_expand_v4_seed2028/source/environment_probe.py
++++ autodl_expand_v4_seed2028_v2/source/environment_probe.py
+@@ -2 +2 @@
+-"""Inspect package resolution, API health and prior-run compatibility without inference."""
++"""Inspect package resolution and frozen runtime compatibility without inference."""
+@@ -173,3 +173,3 @@
+-def load_expected(run_directory):
+-    path = Path(run_directory).resolve() / "results/run_config.json"
+-    expected = json.loads(path.read_text(encoding="utf-8"))
++def validate_expected(expected):
++    if not isinstance(expected, dict) or not isinstance(expected.get("hardware"), dict):
++        raise ValueError("Expected runtime must contain a hardware dictionary")
+@@ -180 +180,23 @@
+-        raise ValueError("Expected main does not identify the frozen CUDA12.4/PyTorch2.6.0/Transformers4.51.3 experiment")
++        raise ValueError("Expected runtime does not identify the frozen CUDA12.4/PyTorch2.6.0/Transformers4.51.3 experiment")
++    if compare_hardware(hardware, hardware)['compatible'] is not True:
++        raise ValueError("Expected runtime has invalid GPU metadata")
++    return expected
++
++
++def load_expected(run_directory):
++    path = Path(run_directory).resolve() / "results/run_config.json"
++    expected = validate_expected(json.loads(path.read_text(encoding="utf-8")))
++    return expected, path
++
++
++def load_expected_config(config_path):
++    """Read the bundled requirements without requiring any previous run files."""
++    path = Path(config_path).resolve()
++    expected = validate_expected(json.loads(path.read_text(encoding="utf-8")))
++    hardware = expected['hardware']
++    if (expected.get('schema') != 'frozen_runtime_contract_v1' or
++            version_pair(expected.get('python')) != [3, 10] or
++            hardware.get('name') != 'NVIDIA GeForce RTX 4090 D' or
++            hardware.get('capability') != [8, 9] or
++            hardware.get('total_bytes') != 25252724736):
++        raise ValueError('Packaged runtime contract differs from the frozen Python3.10/RTX4090D reference')
+@@ -187 +209,3 @@
+-    parser.add_argument("--expected-main", type=Path)
++    reference = parser.add_mutually_exclusive_group()
++    reference.add_argument("--expected-main", type=Path)
++    reference.add_argument("--expected-config", type=Path)
+@@ -191 +215,9 @@
+-        expected, expected_path = load_expected(args.expected_main) if args.expected_main else (None, None)
++        if args.expected_config:
++            expected, expected_path = load_expected_config(args.expected_config)
++            reference_mode = 'packaged_runtime_contract'
++        elif args.expected_main:
++            expected, expected_path = load_expected(args.expected_main)
++            reference_mode = 'legacy_run'
++        else:
++            expected, expected_path = None, None
++            reference_mode = 'dependency_only'
+@@ -193 +225,3 @@
+-        report["expected_main_config"] = str(expected_path) if expected_path else None
++        report['reference_mode'] = reference_mode
++        report['expected_runtime_config'] = str(expected_path) if expected_path else None
++        report["expected_main_config"] = str(expected_path) if args.expected_main else None
+--- autodl_expand_v4_seed2028/source/run_expanded.sh
++++ autodl_expand_v4_seed2028_v2/source/run_expanded.sh
+@@ -7,0 +8,4 @@
++if (( $# > 3 )); then
++    printf 'Usage: bash run_expanded.sh [ROOT] [RESUME_RUN] [NEW_OUTPUT_DIRECTORY]\n' >&2
++    exit 2
++fi
+@@ -9,2 +13 @@
+-ANCHOR=${2:-$ROOT/infty_paired_v3_rsiFEcc2}
+-RESUME=${3:-}
++RESUME=${2:-}
+@@ -21,4 +24,4 @@
+-MODEL="$ROOT/inftythink_day1/models/InftyThink-1.5B"
+-BASELINE="$ROOT/inftythink_official_check/outputs/native5"
+-# Fourth argument is a newly created directory supplied by the detached launcher.
+-EXP=${4:-$(mktemp -d "$ROOT/infty_expand_v4_seed2028_XXXXXXXX")}
++MODEL=${INFTY_MODEL_DIR:-$ROOT/inftythink_day1/models/InftyThink-1.5B}
++BASELINE=${INFTY_BASELINE_DIR:-$ROOT/inftythink_official_check/outputs/native5}
++# Third argument is a newly created directory supplied by the detached launcher.
++EXP=${3:-$(mktemp -d "$ROOT/infty_expand_v4_seed2028_v2_XXXXXXXX")}
+@@ -127 +130,2 @@
+-prep_args=(--root "$ROOT" --package "$PKG" --run-dir "$EXP" --previous "$ANCHOR")
++prep_args=(--root "$ROOT" --package "$PKG" --run-dir "$EXP"
++           --expected-config "$PKG/runtime_contract.json")
+--- autodl_expand_v4_seed2028/source/launch_expanded.sh
++++ autodl_expand_v4_seed2028_v2/source/launch_expanded.sh
+@@ -7,0 +8,4 @@
++if (( $# > 2 )); then
++    printf 'Usage: bash launch_expanded.sh [ROOT] [RESUME_RUN]\n' >&2
++    exit 2
++fi
+@@ -9,2 +13 @@
+-ANCHOR=${2:-$ROOT/infty_paired_v3_rsiFEcc2}
+-RESUME=${3:-}
++RESUME=${2:-}
+@@ -14 +17 @@
+-EXP=$(mktemp -d "$ROOT/infty_expand_v4_seed2028_XXXXXXXX")
++EXP=$(mktemp -d "$ROOT/infty_expand_v4_seed2028_v2_XXXXXXXX")
+@@ -16 +19 @@
+-nohup setsid bash "$PKG/run_expanded.sh" "$ROOT" "$ANCHOR" "$RESUME" "$EXP" \
++nohup setsid bash "$PKG/run_expanded.sh" "$ROOT" "$RESUME" "$EXP" \
+--- autodl_expand_v4_seed2028/source/runtime_contract.json
++++ autodl_expand_v4_seed2028_v2/source/runtime_contract.json
+@@ -0,0 +1,30 @@
++{
++  "schema": "frozen_runtime_contract_v1",
++  "python": "3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]",
++  "transformers": "4.51.3",
++  "hardware": {
++    "torch": "2.6.0+cu124",
++    "cuda_build": "12.4",
++    "device": "cuda",
++    "name": "NVIDIA GeForce RTX 4090 D",
++    "capability": [
++      8,
++      9
++    ],
++    "total_bytes": 25252724736,
++    "bf16_supported_including_emulation": true,
++    "bf16_native_supported": true,
++    "note": "Native BF16 support is diagnostic metadata; FP32 mode does not require BF16. Do not compare wall-clock costs across GPU/dtype changes."
++  },
++  "provenance": {
++    "repository": "AlexStr1ver/cot-pre-experiment",
++    "commit": "6e25e2c46129f1d678d1d58bc3f3d5b312cdb2b8",
++    "path": "deliverables/autodl_expand_v4_seed2028/source/legacy_main_identity.json",
++    "fields": [
++      "python",
++      "transformers",
++      "hardware"
++    ],
++    "purpose": "Frozen runtime requirements only; no previous run directory, answers, generated branches or result summaries are required."
++  }
++}

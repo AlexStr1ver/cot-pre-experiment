@@ -1,0 +1,17 @@
+{
+  "failed_return_archive": "infty_expand_v4_seed2028_4XQmThrA_return.zip",
+  "archive_sha256": "ecdcdbd308a0d1ab7b59e3f0fae3b2d73d3d2bb6d9a4523f899910fcd61c38e4",
+  "exit_status": 1,
+  "failed_stage": "environment_preparation",
+  "archived_code_matches_published_seed2028_v1": true,
+  "executed_new_HC_positions": 0,
+  "executed_new_action_branches": 0,
+  "observed_failure": "prepare_environment required results/run_config.json and results/summary.json under an external previous A/B run directory; at least one was unavailable.",
+  "user_followup": "Both metadata files were reported absent under both documented historical A/B run directories. Model and native20 prefix inputs remain available.",
+  "cause": "The v4 expansion inherited the old replicate environment-reference requirement even for fresh runs.",
+  "fix": "Bundle validated frozen runtime requirements and route fresh environment probes/repair through --expected-config. Remove the old A/B directory argument from launch/run.",
+  "regression": "Actual preparation CLI/reference parser is exercised through the runner with no previous run directories; only hardware/library probing and installation are mocked.",
+  "guards_preserved": "pinned runtime, hardware compatibility, full weights/prefix checks, H/C numerical gates, generation budgets and exact resume identity",
+  "scientific_plan_changed": false,
+  "model_inference_executed_during_fix": false
+}

@@ -1,0 +1,14 @@
+{
+  "modules": [
+    "test_prepare_environment",
+    "test_environment_probe"
+  ],
+  "tests": 28,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 4.579,
+  "model_inference_executed": false,
+  "network_installs_executed": false,
+  "HF_HUB_OFFLINE": true,
+  "neural_forward_blocked": true
+}

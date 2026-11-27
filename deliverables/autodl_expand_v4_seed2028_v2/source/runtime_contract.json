@@ -1,0 +1,30 @@
+{
+  "schema": "frozen_runtime_contract_v1",
+  "python": "3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]",
+  "transformers": "4.51.3",
+  "hardware": {
+    "torch": "2.6.0+cu124",
+    "cuda_build": "12.4",
+    "device": "cuda",
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "capability": [
+      8,
+      9
+    ],
+    "total_bytes": 25252724736,
+    "bf16_supported_including_emulation": true,
+    "bf16_native_supported": true,
+    "note": "Native BF16 support is diagnostic metadata; FP32 mode does not require BF16. Do not compare wall-clock costs across GPU/dtype changes."
+  },
+  "provenance": {
+    "repository": "AlexStr1ver/cot-pre-experiment",
+    "commit": "6e25e2c46129f1d678d1d58bc3f3d5b312cdb2b8",
+    "path": "deliverables/autodl_expand_v4_seed2028/source/legacy_main_identity.json",
+    "fields": [
+      "python",
+      "transformers",
+      "hardware"
+    ],
+    "purpose": "Frozen runtime requirements only; no previous run directory, answers, generated branches or result summaries are required."
+  }
+}

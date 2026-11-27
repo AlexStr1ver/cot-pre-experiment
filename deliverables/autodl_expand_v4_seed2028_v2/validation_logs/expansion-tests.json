@@ -1,0 +1,17 @@
+{
+  "modules": [
+    "test_expanded_experiment",
+    "test_expansion_evidence",
+    "test_expansion_runner",
+    "test_hardware_compatibility"
+  ],
+  "tests": 40,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "seconds": 54.525,
+  "neural_forward_blocked": true,
+  "model_inference_executed": false,
+  "AutoDL_experiments_executed": false
+}

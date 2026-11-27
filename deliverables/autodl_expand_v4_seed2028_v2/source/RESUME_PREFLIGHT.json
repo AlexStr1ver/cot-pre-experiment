@@ -1,0 +1,44 @@
+{
+  "date_beijing": "2026-11-27",
+  "package": "autodl_expand_v4_seed2028_v2",
+  "local_preflight_type": "static_and_mock_only",
+  "selected_cases": [
+    10,
+    11,
+    12,
+    15,
+    19
+  ],
+  "targets": [
+    1024,
+    2048,
+    4096
+  ],
+  "positions": 15,
+  "planned_pairs": 15,
+  "planned_branches": 30,
+  "seeds": [
+    2028
+  ],
+  "max_additional_generated_tokens": 418700,
+  "token_bound_scope": "A/B branch generation only including summary; excludes monitoring, side probes, numerical audits and shared-prefix generation",
+  "requires_previous_AB_results_for_fresh_run": false,
+  "requires_model_and_original_native20_inputs": true,
+  "scientific_files_plan_and_protocol_unchanged": true,
+  "actual_original_native20_and_tokenizer_verified_this_delivery": false,
+  "actual_weight_hash_checked_this_delivery": false,
+  "model_inference_executed_this_delivery": false,
+  "resume": {
+    "accepts": "same v2 exact code/runtime/plan/weights/signals identity only",
+    "rejects": [
+      "v3",
+      "two-seed v4",
+      "seed2028 v1",
+      "incomplete or altered records"
+    ],
+    "mock_reused_branches": 2,
+    "mock_new_branches": 28,
+    "runtime_rechecks": "full weights, original prefixes and five longest-prefix numerical audits"
+  },
+  "note": "The failed 4XQmThrA run has no signals or action branches to resume. Launch v2 fresh."
+}

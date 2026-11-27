@@ -1,0 +1,45 @@
+{
+  "delivery_date_beijing": "2026-11-27",
+  "package": "autodl_expand_v4_seed2028_v2",
+  "scope": "Code-only repair; local mocks/static checks, no model inference or AutoDL experiment",
+  "local_tests": {
+    "passed": 68,
+    "failed": 0,
+    "environment_preparation": 17,
+    "environment_probe": 11,
+    "expanded_coordinator": 13,
+    "expansion_evidence": 10,
+    "expansion_runner_lifecycle": 9,
+    "hardware_compatibility": 8,
+    "environment_suite_seconds": 4.579,
+    "expansion_suite_seconds": 54.525,
+    "neural_forward_blocked": true,
+    "huggingface_offline": true
+  },
+  "local_environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3",
+    "note": "Local check environment only; AutoDL runtime pins unchanged."
+  },
+  "static_checks": {
+    "passed": true,
+    "scientific_core_files_unchanged": 5,
+    "plan_protocol_preregistration_and_hardware_policy_byte_identical": true,
+    "python_3_10_grammar_files": 28,
+    "bash_syntax_files": 4,
+    "fresh_runner_external_AB_result_dependencies": 0,
+    "runtime_contract_matches_published_reference": true,
+    "model_inference_executed": false
+  },
+  "no_previous_run_real_preparer_integration_passed": true,
+  "malformed_contract_stops_before_probe_or_collection": true,
+  "all30_synthetic_flow_and_2_reused_28_new_resume_passed": true,
+  "older_seed2028_v1_resume_identity_rejected": true,
+  "model_inference_executed": false,
+  "AutoDL_experiment_executed": false,
+  "model_weights_downloaded_or_loaded": false,
+  "real_tokenizer_or_prefixes_revalidated": false,
+  "test_selection": "Only environment/probe, three expansion modules and hardware compatibility; no full test_actions/test_decoder or unittest discover.",
+  "limitations": "Mocks do not verify actual AutoDL runtime/resources, weights, prefixes or H/C values. All real gates remain mandatory. Formal ABC selector remains unimplemented."
+}
