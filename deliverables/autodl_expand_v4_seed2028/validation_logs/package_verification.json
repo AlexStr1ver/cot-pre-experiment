@@ -1,0 +1,9 @@
+{
+  "archive": "autodl_expand_v4_seed2028.zip",
+  "sha256": "5fc7e5e625e9924a2b004d4ee271ad0668e71780534f4ea456ef9f197e2a2846",
+  "bytes": 164865,
+  "files": 61,
+  "CRC_passed": true,
+  "every_archive_file_equals_source": true,
+  "model_inference_executed": false
+}

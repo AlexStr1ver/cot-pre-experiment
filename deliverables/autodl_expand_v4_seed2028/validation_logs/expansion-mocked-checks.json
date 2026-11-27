@@ -1,0 +1,32 @@
+{
+  "suite": "explicit expansion mock tests only",
+  "passed": 28,
+  "failed": 0,
+  "errors": 0,
+  "unittest_seconds": 44.665,
+  "harness_seconds": 44.711,
+  "modules": {
+    "test_expanded_experiment": 12,
+    "test_expansion_evidence": 10,
+    "test_expansion_runner": 6
+  },
+  "python": "/workspace/work/check-venv/bin/python",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.51.3",
+  "guards": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "torch.nn.Module._call_impl": "patched to raise AssertionError for any neural module forward"
+  },
+  "model_inference_executed": false,
+  "autodl_experiments_executed": false,
+  "excluded_inference_tests": [
+    "test_actions.ActionsTests.test_real_tiny_Qwen_decoder_action_lifecycle",
+    "test_decoder.DecoderTests.test_tiny_Qwen_uneven_prefill_and_cached_decode_match_full"
+  ],
+  "scope": "Only three named expansion modules were loaded and run; no unittest discovery or inherited model tests were run. Runner subprocesses used synthetic replacement programs.",
+  "harness_file": "run_mock_checks.py",
+  "log_file": "expansion-mocked-tests.log",
+  "execution_note": "Harness was initially executed through python stdin from the new source directory; this file preserves that exact Python body. To reproduce from source, keep stdin execution so the source directory remains importable.",
+  "reproduce_command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /workspace/work/check-venv/bin/python - < /workspace/work/seed2028-checks/run_mock_checks.py"
+}

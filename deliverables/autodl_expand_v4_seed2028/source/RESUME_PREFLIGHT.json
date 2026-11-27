@@ -1,0 +1,44 @@
+{
+  "date_beijing": "2026-11-27",
+  "package": "autodl_expand_v4_seed2028",
+  "local_preflight_type": "static_and_mock_only",
+  "selected_cases": [
+    10,
+    11,
+    12,
+    15,
+    19
+  ],
+  "targets": [
+    1024,
+    2048,
+    4096
+  ],
+  "positions": 15,
+  "planned_pairs": 15,
+  "planned_branches": 30,
+  "seeds": [
+    2028
+  ],
+  "max_additional_generated_tokens": 418700,
+  "token_bound_scope": "A/B branch generation only, including summary; excludes side probes, monitoring, numerical audits and shared-prefix generation",
+  "frozen_prefix_entries_byte_values_unchanged_from_v4": true,
+  "five_scientific_files_byte_identical": true,
+  "generation_PROTOCOL_identical_to_v3": true,
+  "actual_original_native20_and_tokenizer_verified_this_delivery": false,
+  "actual_weight_hash_checked_this_delivery": false,
+  "model_inference_executed_this_delivery": false,
+  "historical_verification_source": "deliverables/autodl_expand_v4/RESUME_PREFLIGHT.json at b1543fe5d551d34685ce458e9774ecfc0c8cec58",
+  "resume": {
+    "accepts": "same package/code/plan/weights/signals only",
+    "rejects": [
+      "old v3",
+      "old v4 seeds 2026/2027",
+      "changed seed or fingerprint"
+    ],
+    "mock_reused_branches": 2,
+    "mock_new_branches": 28,
+    "runtime_rechecks": "weights/prefixes and five longest-prefix numerical audits"
+  },
+  "note": "Historical verification is not a new tokenizer/prefix/weight audit. Real checks remain mandatory on AutoDL before signals and actions."
+}

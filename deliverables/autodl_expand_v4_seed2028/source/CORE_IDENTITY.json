@@ -1,0 +1,51 @@
+{
+  "date_beijing": "2026-11-27",
+  "package": "autodl_expand_v4_seed2028",
+  "source_repository": "AlexStr1ver/cot-pre-experiment",
+  "source_branch": "codex/autodl-signal-delivery",
+  "source_commit": "b1543fe5d551d34685ce458e9774ecfc0c8cec58",
+  "source_path": "deliverables/autodl_expand_v4/source",
+  "delivery_branch": "codex-seed-2028",
+  "generation_protocol_same_as_v3": true,
+  "unchanged_scientific_files": [
+    "actions.py",
+    "decoder.py",
+    "collect_phase2.py",
+    "v1_core.py",
+    "prepare_plan.py"
+  ],
+  "code_sha256": {
+    "expanded_experiment.py": "0a41d496c43d662206b56c6996cd078a3749379ff49c96bc7336c5e9c2d261f0",
+    "actions.py": "46188b7d56846752964bf3fb762aa669d01fa2dbd4d90cd0cb4a3a4e4e008c78",
+    "decoder.py": "a0aeb2e9a1e9a2a9b6f3f0bf9fa53253d8efcec5dc5b2f397dc2d0c7671958e3",
+    "collect_phase2.py": "f24d4a37d2954c9b56c131ed1aac73f347f3a1359cace55321ecd586fc0b648e",
+    "v1_core.py": "09a4b5048aa261af6a408ca88f92c04e702a154cd774da27f34432f2000b3b66",
+    "prepare_plan.py": "dfdee24ec66ea0ce82a1b1614ce0ccef1be9cdebfd849c8ab84a2fd5a9e86478",
+    "prepare_expansion_evidence.py": "973d575caa01919f643f400fcb78260b4666b19ec60bed584dbec3aa04a9cc06",
+    "hardware_compatibility.py": "d7804135a6d2fc28b36feb60af2dd435d649161d0f85aef3f828caa325f84245",
+    "expansion_plan.json": "1341a115bb9db38ece00da29155bc6e81b34dbe28301c1fc0581966caa069b7a"
+  },
+  "expansion": {
+    "name": "remaining_native20_common_cohort_v4_seed2028",
+    "cases": [
+      10,
+      11,
+      12,
+      15,
+      19
+    ],
+    "targets": [
+      1024,
+      2048,
+      4096
+    ],
+    "seeds": [
+      2028
+    ],
+    "question_scope": "Previously explored native20 development questions; new H/C action cohort, not held-out test"
+  },
+  "fresh_experiment_fingerprint_requires_actual_collected_evidence": true,
+  "old_v3_branch_reuse_allowed": false,
+  "old_two_seed_v4_branch_reuse_allowed": false,
+  "same_seed2028_version_reuse_requires_exact_code_plan_weights_signal_identity": true
+}

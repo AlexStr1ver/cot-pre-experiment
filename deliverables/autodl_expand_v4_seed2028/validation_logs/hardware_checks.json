@@ -1,0 +1,7 @@
+{
+  "command": "/workspace/work/check-venv/bin/python -I isolated_expand_entry.py module unittest -v test_hardware_compatibility",
+  "passed": 8,
+  "failed": 0,
+  "seconds": 0.001,
+  "model_inference_executed": false
+}

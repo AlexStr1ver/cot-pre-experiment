@@ -1,0 +1,52 @@
+{
+  "delivery_date_beijing": "2026-11-27",
+  "package": "autodl_expand_v4_seed2028",
+  "scope": "Local code checks only; no model inference and no AutoDL experiment",
+  "local_tests": {
+    "passed": 36,
+    "failed": 0,
+    "expanded_coordinator": 12,
+    "expansion_evidence": 10,
+    "expansion_runner_lifecycle": 6,
+    "hardware_compatibility": 8,
+    "expansion_suite_seconds": 44.665,
+    "hardware_suite_seconds": 0.001,
+    "expansion_neural_forward_blocked": true,
+    "huggingface_offline": true
+  },
+  "local_environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3",
+    "note": "Temporary local validation environment; AutoDL CUDA pins remain unchanged."
+  },
+  "static_checks": {
+    "passed": true,
+    "plan_changed_keys": [
+      "expansion_protocol",
+      "replicate_seeds"
+    ],
+    "prefixes_preserved": 15,
+    "seed": 2028,
+    "planned_pairs": 15,
+    "planned_branches": 30,
+    "max_additional_action_tokens": 418700,
+    "scientific_files_and_protocol_byte_identical": true,
+    "python_3_10_grammar_files": 28,
+    "bash_syntax_files": 4,
+    "model_inference_executed": false
+  },
+  "synthetic_all30_flow_tested": true,
+  "synthetic_interrupted_resume_2_reused_28_new_tested": true,
+  "old_two_seed_plans_and_resume_rejected": true,
+  "model_inference_executed": false,
+  "AutoDL_experiment_executed": false,
+  "model_weights_downloaded_or_loaded": false,
+  "real_tokenizer_and_original_prefixes_revalidated": false,
+  "excluded_local_tests": [
+    "test_actions.ActionsTests.test_real_tiny_Qwen_decoder_action_lifecycle",
+    "test_decoder.DecoderTests.test_tiny_Qwen_uneven_prefill_and_cached_decode_match_full"
+  ],
+  "test_selection_note": "Only the three explicit expansion modules and hardware compatibility module ran. No full test_actions/test_decoder or unittest discover. AutoDL launcher still retains its original CPU/runtime checks.",
+  "limitations": "Mocks/static checks do not validate scientific outcomes, actual H/C values, CUDA behavior, full weights or runtime resources. No ABC controller has been implemented or validated."
+}

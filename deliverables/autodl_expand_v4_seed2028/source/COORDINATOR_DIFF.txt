@@ -1,0 +1,50 @@
+--- autodl_expand_v4/source/expanded_experiment.py
++++ autodl_expand_v4_seed2028/source/expanded_experiment.py
+@@ -2 +2 @@
+-"""Five-question frozen-prefix expansion; fixed two-seed schedule, no online policy."""
++"""Five-question frozen-prefix expansion; fixed seed-2028 schedule, no online policy."""
+@@ -38,2 +38,2 @@
+-    'name': 'remaining_native20_common_cohort_v4',
+-    'cases': [10,11,12,15,19], 'targets': [1024,2048,4096], 'seeds': [2026,2027],
++    'name': 'remaining_native20_common_cohort_v4_seed2028',
++    'cases': [10,11,12,15,19], 'targets': [1024,2048,4096], 'seeds': [2028],
+@@ -193 +193 @@
+-        raise ValueError('Only same-v4 expansion results can resume; old pilot branches are not reused')
++        raise ValueError('Only same-version seed-2028 expansion results can resume; old pilot/v4 branches are not reused')
+@@ -389 +389 @@
+-                fingerprint_compatibility={'mode':'identical_v4_expansion_identity',
++                fingerprint_compatibility={'mode':'identical_v4_seed2028_expansion_identity',
+--- autodl_expand_v4/source/prepare_expansion_evidence.py
++++ autodl_expand_v4_seed2028/source/prepare_expansion_evidence.py
+@@ -37 +37,2 @@
+-            or plan['replicate_seeds'] != [2026, 2027] or len(plan['selected']) != 15):
++            or plan['replicate_seeds'] != [2028] or plan.get('expansion_protocol') != 'remaining_native20_common_cohort_v4_seed2028'
++            or len(plan['selected']) != 15):
+@@ -121 +122 @@
+-        raise ValueError('Resume source must be a v4 expansion with passed numerical audit')
++        raise ValueError('Resume source must be a seed-2028 expansion with passed numerical audit')
+@@ -163 +164 @@
+-    manifest = {'protocol': 'expanded_frozen_prefix_signal_evidence_v4',
++    manifest = {'protocol': 'expanded_frozen_prefix_signal_evidence_v4_seed2028',
+@@ -165 +166 @@
+-                'note': 'Fresh fixed-cohort H/C measurements; immutable and copied byte-for-byte on same-v4 resume.'}
++                'note': 'Fresh fixed-cohort H/C measurements; immutable and copied byte-for-byte on same-version seed-2028 resume.'}
+--- autodl_expand_v4/source/expansion_plan.json
++++ autodl_expand_v4_seed2028/source/expansion_plan.json
+@@ -348 +348 @@
+-  "expansion_protocol": "remaining_native20_common_cohort_v4",
++  "expansion_protocol": "remaining_native20_common_cohort_v4_seed2028",
+@@ -355,2 +355 @@
+-    2026,
+-    2027
++    2028
+--- autodl_expand_v4/source/run_expanded.sh
++++ autodl_expand_v4_seed2028/source/run_expanded.sh
+@@ -24 +24 @@
+-EXP=${4:-$(mktemp -d "$ROOT/infty_expand_v4_XXXXXXXX")}
++EXP=${4:-$(mktemp -d "$ROOT/infty_expand_v4_seed2028_XXXXXXXX")}
+--- autodl_expand_v4/source/launch_expanded.sh
++++ autodl_expand_v4_seed2028/source/launch_expanded.sh
+@@ -14 +14 @@
+-EXP=$(mktemp -d "$ROOT/infty_expand_v4_XXXXXXXX")
++EXP=$(mktemp -d "$ROOT/infty_expand_v4_seed2028_XXXXXXXX")

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_changed_keys": [
+    "expansion_protocol",
+    "replicate_seeds"
+  ],
+  "prefixes_preserved": 15,
+  "seed": 2028,
+  "planned_pairs": 15,
+  "planned_branches": 30,
+  "max_additional_action_tokens": 418700,
+  "scientific_files_and_protocol_byte_identical": true,
+  "python_3_10_grammar_files": 28,
+  "bash_syntax_files": 4,
+  "model_inference_executed": false
+}
